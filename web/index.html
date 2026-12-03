@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Freshjoy 独立站需求</title>
+<meta name="description" content="悦鲜活（Freshjoy）港新独立站架构需求：一站双域，给外部技术团队，讨论稿。">
+<style>
+:root{--milk:#F7F8F2;--card:#fff;--ink:#14362A;--ink2:#55605A;--line:#E1E5DA;--grass:#3FAE2A;--grass-d:#1E7A14;--grass-s:#E7F5E1;--warn:#B4541A;--warn-s:#FBEBDD;--bad:#9A2B2B;--bad-s:#F8E3E1;
+--f:-apple-system,BlinkMacSystemFont,"PingFang SC","PingFang HK","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--fn:"DIN Alternate","Avenir Next Condensed","Helvetica Neue",Arial,sans-serif;--r:16px;--pad:max(16px,env(safe-area-inset-left,0px))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--milk);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:var(--grass-d)}
+.w{max-width:900px;margin:0 auto;padding:0 var(--pad)}
+.top{background:var(--ink);color:#fff;padding:40px 0 28px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-60px;top:-50px;width:200px;height:180px;background:var(--grass);border-radius:58% 42% 63% 37%/44% 59% 41% 56%}
+.top .w{position:relative;z-index:1}.top small{font-size:12px;letter-spacing:.18em;opacity:.75}
+.top h1{font-size:clamp(28px,8.5vw,46px);font-weight:900;line-height:1.15;margin-top:6px}
+.top p{opacity:.85;margin-top:10px;max-width:32em;font-size:14px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:1px 9px;margin:12px 6px 0 0}
+.bar{position:sticky;top:0;z-index:9;background:rgba(247,248,242,.96);border-bottom:1.5px solid var(--ink)}
+.bar .w{display:flex;gap:4px;padding-top:8px;padding-bottom:8px;overflow-x:auto;scrollbar-width:none}.bar .w::-webkit-scrollbar{display:none}
+.bar a{flex:none;text-decoration:none;font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;color:var(--ink2);white-space:nowrap}
+.bar a.on{background:var(--ink);color:#fff}
+section{padding:40px 0 4px;scroll-margin-top:54px}
+.hd{display:flex;align-items:flex-end;gap:12px;margin-bottom:6px}.hd .no{font-family:var(--fn);font-weight:700;font-size:50px;line-height:.82;color:var(--grass)}
+.hd h2{font-size:clamp(22px,6vw,30px);font-weight:900;line-height:1.15}
+.lead{color:var(--ink2);margin-bottom:14px;font-size:14.5px;max-width:40em}
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r);padding:14px 16px}
+.grid{display:grid;gap:10px}@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.card h3{font-size:16px;font-weight:800;margin-bottom:4px}.card p,.card li{font-size:14px;color:var(--ink2)}
+.card li{padding-left:14px;position:relative;margin-top:3px}.card li::before{content:"";position:absolute;left:2px;top:.65em;width:5px;height:5px;border-radius:50%;background:var(--grass)}
+.ag{display:inline-block;font-size:11px;padding:0 7px;border-radius:999px;border:1px solid var(--line);background:var(--milk);color:var(--ink2);white-space:nowrap;vertical-align:1px}
+/* 架构图 */
+.arch{display:grid;gap:8px;text-align:center}
+.arch .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.box{border:1.5px solid var(--ink);border-radius:12px;padding:10px 8px;background:var(--card);font-size:13.5px}
+.box b{display:block;font-size:15px}
+.box.hk{background:#FFF4E6}.box.sg{background:#E8F1FB}.box.core{background:var(--ink);color:#fff}.box.core b{color:#8BE077}.box.data{background:var(--grass-s)}
+.arw{font-size:18px;color:var(--ink2);line-height:1}
+/* 表格 */
+.tw{overflow-x:auto;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--milk);font-weight:800;white-space:nowrap}tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap}
+/* 域名 */
+.dm{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dm:last-child{border-bottom:0}
+.dm code{font-family:var(--fn);font-weight:700;font-size:16px;color:var(--ink)}
+.dm p{grid-column:1/-1;font-size:13.5px;color:var(--ink2)}
+.st{font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 9px;white-space:nowrap;justify-self:end}
+.st.x{background:var(--bad-s);color:var(--bad)}.st.q{background:var(--warn-s);color:var(--warn)}.st.o{background:var(--grass-s);color:var(--grass-d)}
+.note{margin-top:10px;background:var(--warn-s);border-radius:12px;padding:10px 14px;font-size:13.5px;color:#6B3410}
+.chk li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+.chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--grass);flex:none}
+.chk li.done{opacity:.55}
+.foot{padding:36px 0 50px;font-size:12.5px;color:var(--ink2)}
+.foot p{margin-top:4px}
+</style></head><body>
+
+<header class="top"><div class="w">
+<small>FRESHJOY · 港新独立站</small>
+<h1>一站双域<br>架构需求</h1>
+<p>给外部技术团队的建站需求。一个网站，香港、新加坡两个域名都指向它，按访问的域名显示对应地区内容。</p>
+<span class="tag">讨论稿 · 2026-11-23</span><span class="tag">目标 12 月初上线</span>
+</div></header>
+
+<nav class="bar"><div class="w">
+<a href="#goal">目标</a><a href="#arch">架构</a><a href="#diff">地区差异</a><a href="#func">首期功能</a><a href="#tech">技术要求</a><a href="#domain">域名</a><a href="#todo">待确认</a>
+</div></nav>
+
+<main class="w">
+
+<section id="goal">
+<div class="hd"><span class="no">01</span><h2>目标与范围</h2></div>
+<p class="lead">根据 11/19 会议：网站主要用来留存线上用户数据，现阶段不做线上销售。</p>
+<div class="grid g3">
+<div class="card"><h3>要做</h3><ul><li>扫码落地、收集评价与购买动机</li><li>会员注册、领券、“去哪买”</li><li>品牌故事与奶源内容</li></ul></div>
+<div class="card"><h3>不做</h3><ul><li>购物车、在线支付、配送</li><li>冷鲜奶效期短，不适合线上卖</li></ul></div>
+<div class="card"><h3>原则</h3><ul><li>内容和后台只有一份</li><li>前台两地各自本地化</li><li>手机优先，微信、IG、WhatsApp 内可直接打开</li></ul></div>
+</div>
+</section>
+
+<section id="arch">
+<div class="hd"><span class="no">02</span><h2>架构</h2></div>
+<p class="lead">已定方案：一套程序、一个后台，两个域名同时指向它。程序读取访问域名，决定显示哪个地区版本。两个域名之间不互相跳转。</p>
+<div class="card arch">
+<div class="row"><div class="box hk"><b>香港域名</b>繁中（默认）＋ English</div><div class="box sg"><b>新加坡域名</b>English（默认）＋ 简中</div></div>
+<div class="arw">↓ 识别访问域名 ↓</div>
+<div class="box core"><b>同一个网站程序</b>共用页面模板、品牌内容（品牌故事、A2 奶源、牧场溯源）</div>
+<div class="arw">↓</div>
+<div class="box data"><b>统一用户后台</b>一个用户库，每条记录带“地区”标签（HK / SG），可分开导出和分析</div>
+</div>
+<p class="lead" style="margin-top:12px">如果之后能拿到 .com，可作为全球入口：按访客 IP 或语言引导到 HK 或 SG 版，不再单独做内容。</p>
+</section>
+
+<section id="diff">
+<div class="hd"><span class="no">03</span><h2>地区差异</h2></div>
+<p class="lead">以下内容按地区分开配置，其余共用。</p>
+<div class="tw"><table>
+<tr><th></th><th>香港版</th><th>新加坡版</th></tr>
+<tr><td>语言</td><td>繁中（默认）、English</td><td>English（默认）、简中</td></tr>
+<tr><td>隐私条款</td><td>《个人资料（私隐）条例》PDPO</td><td>Personal Data Protection Act（PDPA）</td></tr>
+<tr><td>同意方式</td><td>收集时告知用途；直销需单独勾选同意</td><td>收集时取得同意；营销短信/电话需查 DNC 名单</td></tr>
+<tr><td>活动与优惠券</td><td colspan="2">各自独立配置，券码按地区和门店区分</td></tr>
+<tr><td>卖点测试</td><td colspan="2">各自独立的 A/B 版本和结果统计</td></tr>
+<tr><td>“去哪买”</td><td>惠康、百佳、7-Eleven 等</td><td>FairPrice、Cold Storage、昇菘等</td></tr>
+<tr><td>联系渠道</td><td>WhatsApp、IG、FB</td><td>WhatsApp、IG、TikTok</td></tr>
+</table></div>
+<p class="note">隐私条款的具体文本和同意流程需由法务按两地法规确认，上表只是方向。</p>
+</section>
+
+<section id="func">
+<div class="hd"><span class="no">04</span><h2>首期功能</h2></div>
+<p class="lead">12 月初上线只做这些，其余放到后续迭代。</p>
+<div class="grid g2">
+<div class="card"><h3>前台</h3><ul>
+<li>扫码落地页：二维码带渠道、门店、活动参数，进站自动记录来源</li>
+<li>评价与购买动机问卷（3–5 题，可后台改题）</li>
+<li>注册：手机号或邮箱，可选 WhatsApp 关联</li>
+<li>领券与核销码（到店出示）</li>
+<li>“去哪买”门店列表</li>
+<li>品牌内容页：品牌故事、奶源、溯源</li>
+<li>语言切换、隐私条款、Cookie 提示</li>
+</ul></div>
+<div class="card"><h3>后台</h3><ul>
+<li>内容管理：共用内容＋地区覆盖（同一篇可设 HK、SG 不同版本）</li>
+<li>用户库：按地区、来源、问卷答案筛选，导出 CSV</li>
+<li>同意记录：保存每位用户勾选了什么、何时勾选</li>
+<li>活动与券码管理，按地区分开</li>
+<li>数据看板：访问、注册、领券、核销，按地区和来源看</li>
+<li>账号权限：香港、新加坡运营各自只管本地区</li>
+</ul></div>
+</div>
+</section>
+
+<section id="tech">
+<div class="hd"><span class="no">05</span><h2>技术要求</h2></div>
+<div class="grid g2">
+<div class="card"><h3>域名与地区识别</h3><ul>
+<li>两个域名绑定同一站点，各自 HTTPS 证书</li>
+<li>按 Host 判断地区，不靠 IP 跳转</li>
+<li>页面加 hreflang（zh-HK、en-HK、en-SG、zh-SG）</li>
+<li>同一页面两个域名的地址结构保持一致</li>
+</ul></div>
+<div class="card"><h3>数据</h3><ul>
+<li>服务器与数据库放在香港或新加坡区域的云上</li>
+<li>用户数据不出境到第三地，如需传输先经法务确认</li>
+<li>预留对接 CRM 和后续 Agent 分析的接口（API 或定期导出）</li>
+<li>统计工具（如 GA4）按地区分维度</li>
+</ul></div>
+<div class="card"><h3>体验</h3><ul>
+<li>手机首屏 3 秒内打开（4G）</li>
+<li>在微信、IG、WhatsApp 内置浏览器测试通过</li>
+<li>表单尽量短，注册一步完成</li>
+</ul></div>
+<div class="card"><h3>交付</h3><ul>
+<li>源代码、后台账号、域名与云账号归君乐宝所有</li>
+<li>上线前提供测试地址供市场部验收</li>
+<li>提供后台操作说明</li>
+</ul></div>
+</div>
+</section>
+
+<section id="domain">
+<div class="hd"><span class="no">06</span><h2>域名查询</h2></div>
+<p class="lead">2026-11-23 用公开注册查询（Verisign RDAP）查到两个 .com 的结果。.hk、.sg 的查询服务这次没能连上，下面标“待自查”的需要在官方网站上再查一次。只查询，未注册任何域名。<span class="ag">Claude · 公开网页</span></p>
+<div class="card" style="padding:0">
+<div class="dm"><code>freshjoy.com</code><span class="st x">已注册</span><p>2004 年注册，2027-02 到期。域名服务器指向 Afternic（域名交易平台），通常表示正在挂牌出售，可以询价，价格未知。</p></div>
+<div class="dm"><code>yuexianhuo.com</code><span class="st x">已注册</span><p>2019-11 注册，2027-11 到期，持有人未公开。建议先问集团内部是否已持有。</p></div>
+<div class="dm"><code>freshjoy.hk</code><span class="st q">待自查</span><p>香港通用，海外公司也可注册（以 HKIRC 规则为准）。</p></div>
+<div class="dm"><code>freshjoy.com.hk</code><span class="st q">待自查</span><p>通常需要香港商业登记证。</p></div>
+<div class="dm"><code>freshjoy.sg</code><span class="st q">待自查</span><p>海外注册通常需要新加坡本地联系人（以 SGNIC 规则为准）。</p></div>
+<div class="dm"><code>freshjoy.com.sg</code><span class="st q">待自查</span><p>通常需要新加坡注册实体（UEN）。</p></div>
+</div>
+<p class="lead" style="margin-top:14px">备选（均未查到结果，需自查）：</p>
+<div class="card"><p style="font-family:var(--fn);font-weight:700;color:var(--ink);line-height:1.9">freshjoymilk.com · myfreshjoy.com · freshjoydairy.com · freshjoyasia.com · yuexianhuomilk.com · freshjoymilk.hk · freshjoymilk.sg · getfreshjoy.com</p></div>
+<p class="note">新加坡已有本地品牌 FreshJoy（果醋饮料，属 With Love SG 系列，在 KrisShop 有售）。名称相近，建议注册商标和域名前先在新加坡知识产权局（IPOS）做商标检索。<br>来源：<a href="https://www.krisshop.com/en/store/withlovesg-freshjoy">KrisShop</a>、<a href="https://visitsingapore.com/madewithpassion/brands/freshjoy">VisitSingapore</a></p>
+<p class="lead" style="margin-top:12px">自查入口：<a href="https://www.hkirc.hk/">HKIRC</a>（.hk / .com.hk）、<a href="https://www.sgnic.sg/">SGNIC</a>（.sg / .com.sg）。.com 原始记录：<a href="https://rdap.verisign.com/com/v1/domain/freshjoy.com">freshjoy.com</a>、<a href="https://rdap.verisign.com/com/v1/domain/yuexianhuo.com">yuexianhuo.com</a>。</p>
+</section>
+
+<section id="todo">
+<div class="hd"><span class="no">07</span><h2>待确认</h2></div>
+<p class="lead">勾选只保存在你自己的手机上。</p>
+<ul class="chk" id="chk">
+<li><input type="checkbox"><span>最终用哪两个域名，谁来注册、用哪个主体（香港、新加坡公司）</span></li>
+<li><input type="checkbox"><span>是否询价买 freshjoy.com；集团是否已持有 yuexianhuo.com</span></li>
+<li><input type="checkbox"><span>FreshJoy 在新加坡、香港的商标检索</span></li>
+<li><input type="checkbox"><span>两地隐私条款与同意文案（法务）</span></li>
+<li><input type="checkbox"><span>云服务商与服务器区域</span></li>
+<li><input type="checkbox"><span>问卷题目、券面额和核销方式（市场部与门店）</span></li>
+<li><input type="checkbox"><span>需要对接的 CRM 或 Agent 整合架构（名称待确认）</span></li>
+</ul>
+</section>
+
+</main>
+<footer class="foot w">
+<p>本文为 AI 智能体整理的讨论稿，无人工干预，供市场部与技术团队讨论细化。</p>
+<p>域名查询时间 2026-11-23，注册状态可能随时变化，以注册局官网为准。</p>
+</footer>
+
+<script>
+(function(){
+var K='fj-web-chk',s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+document.querySelectorAll('#chk li').forEach(function(li,i){var c=li.querySelector('input');c.checked=!!s[i];li.classList.toggle('done',c.checked);
+c.addEventListener('change',function(){s[i]=c.checked;li.classList.toggle('done',c.checked);try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}})});
+var links=[].slice.call(document.querySelectorAll('.bar a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function on(){var y=scrollY+80,k=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)k=i});links.forEach(function(a,i){a.classList.toggle('on',i===k)})}
+addEventListener('scroll',on,{passive:true});on();
+})();
+</script>
+</body></html>
