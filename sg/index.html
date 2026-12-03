@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Freshjoy 新加坡官网结构</title>
+<meta name="description" content="悦鲜活 Freshjoy 新加坡官网：站点结构、板块内容、创意与动效方向、待确认问题。讨论稿。">
+<style>
+/* Layout: 单栏长页，深墨绿底 + 金线分隔；每个板块是可展开的“瓶签”卡片。单一深色主题（KV 延展）。 */
+:root{
+  --ink:#0A332D; --ink2:#0E463D; --teal:#13604F; --gold:#D8B46A; --gold2:#F4DFA0; --milk:#F7F3E8; --mute:#A9C2BA; --grass:#3FAE2A; --line:rgba(216,180,106,.35);
+  --f:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --fd:"Avenir Next","Futura","Trebuchet MS","PingFang SC",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--ink);color:var(--milk);font-family:var(--f);font-size:15px;line-height:1.65;overflow-x:hidden}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+a{color:var(--gold2)}
+.w{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.gold{background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#B98E3E);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% 20%,var(--teal),var(--ink) 65%);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 44px);padding-bottom:40px}
+.hero .w{position:relative;z-index:2}
+.eb{font-size:12px;letter-spacing:.22em;color:var(--gold);font-weight:700}
+.hero h1{font-family:var(--fd);font-size:clamp(34px,9vw,60px);font-weight:800;line-height:1.05;margin-top:10px;letter-spacing:-.01em;text-wrap:balance}
+.hero p{color:var(--mute);margin-top:12px;max-width:34em;font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:11.5px;font-weight:700;border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:2px 10px}
+.arcs{position:absolute;right:-90px;top:-40px;width:420px;height:420px;z-index:1;opacity:.75;pointer-events:none}
+.arcs circle{fill:none;stroke:var(--gold);stroke-width:1;stroke-dasharray:6 10;transform-origin:50% 50%;animation:spin 40s linear infinite}
+.arcs circle:nth-child(2){animation-duration:60s;animation-direction:reverse;opacity:.6}
+.arcs circle:nth-child(3){animation-duration:80s;opacity:.4}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drip{position:absolute;left:0;right:0;top:0;height:26px;z-index:1;pointer-events:none}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(10,51,45,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;gap:4px;padding-block:8px;overflow-x:auto;scrollbar-width:none}.bar .w::-webkit-scrollbar{display:none}
+.bar a{flex:none;text-decoration:none;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;color:var(--mute);white-space:nowrap}
+.bar a.on{background:var(--gold);color:var(--ink)}
+
+section{padding-block:44px 8px;scroll-margin-top:56px}
+.hd{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.hd b{font-family:var(--fd);font-size:13px;letter-spacing:.2em;color:var(--gold)}
+h2{font-size:clamp(22px,6vw,30px);font-weight:900;line-height:1.2;text-wrap:balance}
+.lead{color:var(--mute);margin:6px 0 18px;font-size:14.5px;max-width:40em}
+.src{display:inline-block;font-size:11px;color:var(--ink);background:var(--gold2);border-radius:4px;padding:0 6px;margin-left:4px;font-weight:700;vertical-align:1px;white-space:nowrap}
+.src.c{background:transparent;color:var(--gold2);border:1px solid var(--line)}
+.draft{font-size:11px;color:#FFD6A0;border:1px dashed #FFD6A0;border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap}
+
+/* concept options */
+.opts{display:grid;gap:10px}
+@media(min-width:760px){.opts{grid-template-columns:repeat(3,1fr)}}
+.opt{border:1px solid var(--line);border-radius:18px;padding:16px;background:linear-gradient(180deg,rgba(19,96,79,.55),rgba(10,51,45,.2));min-width:0}
+.opt.rec{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.opt h3{font-size:17px;font-weight:800;margin-top:6px}
+.opt .en{font-family:var(--fd);font-size:13px;color:var(--gold2)}
+.opt p{color:var(--mute);font-size:13.5px;margin-top:6px}
+.pill{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 9px;background:var(--gold);color:var(--ink)}
+.pill.o{background:transparent;color:var(--gold2);border:1px solid var(--line)}
+
+.opts.one{grid-template-columns:1fr}
+.sub{font-size:18px;font-weight:900;margin:26px 0 2px}
+.opt .fit{color:var(--gold2);font-size:12.5px}
+/* sitemap */
+.map{border:1px solid var(--line);border-radius:18px;padding:16px;overflow-x:auto}
+.tree{min-width:300px;font-size:14px}
+.tree li{position:relative;padding:5px 0 5px 22px;border-left:1px solid var(--line);margin-left:6px}
+.tree li::before{content:"";position:absolute;left:0;top:17px;width:14px;border-top:1px solid var(--line)}
+.tree li:last-child{border-left-color:transparent}
+.tree li:last-child::after{content:"";position:absolute;left:-1px;top:0;height:17px;border-left:1px solid var(--line)}
+.tree .root{font-family:var(--fd);font-weight:800;color:var(--gold2);font-size:16px}
+.tree em{font-style:normal;color:var(--mute);font-size:12.5px;margin-left:6px}
+.tree .k{font-weight:800}
+.tree .star{color:var(--ink);background:var(--gold);border-radius:4px;font-size:10.5px;font-weight:800;padding:0 5px;margin-left:6px}
+
+/* screen cards */
+.scr{border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:rgba(14,70,61,.45);overflow:hidden}
+.scr summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px 16px}
+.scr summary::-webkit-details-marker{display:none}
+.scr summary:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.no{font-family:var(--fd);font-weight:800;font-size:24px;color:var(--gold);min-width:2.1em;font-variant-numeric:tabular-nums}
+.st{flex:1;min-width:0}
+.st h3{font-size:16px;font-weight:800;line-height:1.3}
+.st span{display:block;color:var(--mute);font-size:12.5px}
+.chev{color:var(--gold);transition:transform .25s}
+.scr[open] .chev{transform:rotate(90deg)}
+.body{padding:0 16px 16px;display:grid;gap:8px}
+@media(min-width:700px){.body{grid-template-columns:1fr 1fr}}
+.cell{border-top:1px solid var(--line);padding-top:8px;min-width:0}
+.cell h4{font-size:11.5px;letter-spacing:.12em;color:var(--gold);font-weight:800;margin-bottom:2px}
+.cell p,.cell li{font-size:13.5px;color:#DCE7E2}
+.cell li{padding-left:12px;position:relative}.cell li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.cell.fx{background:rgba(216,180,106,.08);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+
+/* pages grid */
+.pages{display:grid;gap:10px}
+@media(min-width:700px){.pages{grid-template-columns:1fr 1fr}}
+.pg{border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+.pg h3{font-size:16px;font-weight:800}.pg h3 small{font-family:var(--fd);font-weight:600;color:var(--gold2);font-size:12.5px;margin-left:6px}
+.pg p{font-size:13.5px;color:var(--mute);margin-top:4px}
+.pg .fx{font-size:13px;color:#DCE7E2;margin-top:6px}.pg .fx b{color:var(--gold)}
+
+/* retention loop */
+.loop{display:grid;gap:8px;counter-reset:s}
+@media(min-width:700px){.loop{grid-template-columns:repeat(3,1fr)}}
+.step{border-radius:14px;padding:12px 14px;background:var(--milk);color:var(--ink);position:relative;min-width:0}
+.step h4{font-size:15px;font-weight:900}.step h4::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--gold2);font-size:12px;margin-right:6px;vertical-align:1px}
+.step p{font-size:13px;color:#3D5A52;margin-top:2px}
+
+/* motion lab */
+.lab{display:grid;gap:10px}
+@media(min-width:700px){.lab{grid-template-columns:repeat(2,1fr)}}
+.demo{border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0;background:rgba(14,70,61,.45)}
+.stage{height:170px;position:relative;overflow:hidden;background:radial-gradient(90% 90% at 50% 30%,var(--teal),var(--ink))}
+.demo .cap{padding:10px 14px}
+.demo h3{font-size:15px;font-weight:800}.demo p{font-size:13px;color:var(--mute)}
+.demo .use{font-size:12px;color:var(--gold2);margin-top:2px}
+button.btn{font:inherit;font-size:12.5px;font-weight:800;border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:999px;padding:4px 12px;cursor:pointer}
+button.btn:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+
+/* demo 1: 0.09 counter */
+.stage.ctr{display:grid;place-items:center}
+.ctr .num{font-family:var(--fd);font-weight:800;font-size:64px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;position:relative;z-index:2}
+.ctr .num small{font-size:24px;margin-left:2px}
+.ctr .ring{position:absolute;width:90px;height:90px;border-radius:50%;border:2px solid var(--gold2);opacity:0;z-index:1}
+.ctr.flash .ring{animation:ring .9s ease-out}
+@keyframes ring{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(3.2)}}
+.ctr .ln{position:absolute;bottom:18px;font-size:11.5px;color:var(--mute);letter-spacing:.05em}
+
+/* demo 2: pour into cup */
+.cup{position:absolute;left:50%;bottom:18px;width:96px;height:108px;transform:translateX(-50%);border:3px solid rgba(247,243,232,.85);border-top:none;border-radius:0 0 22px 22px;overflow:hidden}
+.cup .tea{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(#6B3F1F,#4A2A12)}
+.cup .milk{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(rgba(247,243,232,.0),rgba(247,243,232,.9));transition:height 1.6s ease-out}
+.cup .tea{transition:background 1.8s ease-out}
+.pour .cup .milk{height:62%}
+.pour .cup .tea{background:linear-gradient(#C89A6A,#A9774A)}
+.stream{position:absolute;left:50%;top:0;width:8px;margin-left:-4px;height:0;background:var(--milk);border-radius:0 0 6px 6px;transition:height .45s ease-in}
+.pour .stream{height:calc(100% - 78px);animation:stop 2s forwards}
+@keyframes stop{0%,70%{opacity:1}100%{opacity:0}}
+.cupTabs{position:absolute;top:10px;left:10px;display:flex;gap:4px;z-index:3}
+.cupTabs button{font:inherit;font-size:11px;font-weight:800;border:1px solid var(--line);background:rgba(10,51,45,.7);color:var(--gold2);border-radius:999px;padding:2px 9px;cursor:pointer}
+.cupTabs button.on{background:var(--gold);color:var(--ink)}
+
+/* demo 3: day/night */
+.dn{transition:background .4s}
+.dn .sun{position:absolute;width:46px;height:46px;border-radius:50%;left:50%;margin-left:-23px;transition:all .4s}
+.dn .txt{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-weight:800;font-size:15px;transition:color .4s}
+.dn input{position:absolute;left:16%;right:16%;width:68%;bottom:16px;accent-color:var(--gold)}
+
+/* demo 4: tap ripple + wave */
+.rip{cursor:pointer}
+.rip .r{position:absolute;border-radius:50%;border:2px solid var(--milk);width:16px;height:16px;margin:-8px 0 0 -8px;animation:rp 1.1s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(9);opacity:0}}
+.rip .d{position:absolute;width:14px;height:20px;margin:-10px 0 0 -7px;background:var(--milk);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:fall .35s ease-in forwards;pointer-events:none}
+@keyframes fall{from{transform:translateY(-60px);opacity:.2}to{transform:translateY(0);opacity:1}}
+.wave{position:absolute;left:0;right:0;bottom:0;height:46px}
+.wave path{fill:var(--milk)}
+.wave .a{animation:wv 6s ease-in-out infinite alternate}
+.wave .b{opacity:.5;animation:wv 9s ease-in-out infinite alternate-reverse}
+@keyframes wv{to{transform:translateX(-60px)}}
+.rip .hint{position:absolute;top:14px;left:0;right:0;text-align:center;font-size:12px;color:var(--mute)}
+
+/* more fx list */
+.fxl{display:grid;gap:6px;margin-top:12px}
+@media(min-width:700px){.fxl{grid-template-columns:1fr 1fr}}
+.fxl li{font-size:13.5px;color:#DCE7E2;border-bottom:1px dashed var(--line);padding:6px 0}
+.fxl b{color:var(--gold2)}
+.rule{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;color:#DCE7E2}
+.rule b{color:var(--gold)}
+
+/* palette */
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.sw div{border-radius:12px;padding:44px 10px 8px;font-size:12px;font-weight:700;border:1px solid var(--line);min-width:0}
+.sw span{display:block;font-weight:500;opacity:.8;font-variant-numeric:tabular-nums}
+
+/* results */
+.res{display:grid;gap:8px}
+@media(min-width:700px){.res{grid-template-columns:1fr 1fr}}
+.r{border:1px solid var(--line);border-radius:14px;padding:10px 14px 10px 40px;position:relative;min-width:0}
+.r b{font-size:14.5px;color:var(--gold2)}
+.r p{font-size:13.5px;color:#DCE7E2}
+.r::before{position:absolute;left:12px;top:11px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900}
+.r.ok::before{content:"✓";background:var(--gold);color:var(--ink)}
+.r.wait{border-style:dashed;border-color:#FFD6A0}
+.r.wait::before{content:"?";border:1px solid #FFD6A0;color:#FFD6A0}
+.tree .later{color:var(--mute);border:1px solid var(--line);border-radius:4px;font-size:10.5px;font-weight:700;padding:0 5px;margin-left:6px}
+
+footer{padding-block:36px 48px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);margin-top:44px}
+footer p+p{margin-top:6px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+
+<header class="hero">
+  <svg class="drip" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#F7F3E8" d="M0 0h400v8c-14 0-16 6-26 6s-12-6-24-6-10 14-20 14-8-14-22-14-14 5-26 5-12-5-30-5-12 10-24 10-10-10-26-10-14 4-28 4-14-4-26-4-10 16-21 16-9-16-23-16-15 6-30 6-14-6-28-6-12 9-24 9-9-9-22-9z"/></svg>
+  <svg class="arcs" viewBox="0 0 420 420" aria-hidden="true"><circle cx="210" cy="210" r="120"/><circle cx="210" cy="210" r="160"/><circle cx="210" cy="210" r="200"/></svg>
+  <div class="w">
+    <div class="eb">FRESHJOY · SINGAPORE WEBSITE</div>
+    <h1><span class="gold">Stay Fresh.<br>Stay Joyful.</span></h1>
+    <p>新加坡官网的结构梳理：有哪些页面、每屏放什么、怎么动起来。目的是让顾客上来了解品牌，并愿意留下。主色沿用海外 KV（深墨绿＋金），乳品元素做动效。</p>
+    <div class="tags"><span class="tag">第 3 版 · 2026-12-01</span><span class="tag">已并入同事答复</span><span class="tag">英文默认＋简中</span><span class="tag">手机优先</span><span class="tag">不做线上销售</span></div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="目录"><div class="w">
+  <a href="#done">确认结果</a><a href="#idea">创意主线</a><a href="#map">站点地图</a><a href="#home">首页逐屏</a><a href="#pages">其他页面</a><a href="#keep">留存路径</a><a href="#motion">动效库</a><a href="#look">视觉延展</a><a href="#ask">暂定事项</a>
+</div></nav>
+
+<main class="w">
+
+<section id="done">
+  <div class="hd"><b>CONFIRMED</b><h2>十个问题的确认结果</h2></div>
+  <p class="lead">来自 2026-12-01 收到的答复（李晨孜）和顺成的补充。下面各节已按这些结果调整。</p>
+  <div class="res">
+    <div class="r ok"><b>1 定位</b><p>按“一站双域”做新加坡版。</p></div>
+    <div class="r ok"><b>2 站名域名</b><p>先做新加坡商标检索（IPOS），再定站名和域名。检索安排暂定，后续补充。</p></div>
+    <div class="r ok"><b>3 创意主线</b><p>按方向一“一滴奶的旅程”推进。另备三个新主题供比较。</p></div>
+    <div class="r ok"><b>4 代言人</b><p>肖像、签名、视频可用于海外官网。</p></div>
+    <div class="r ok"><b>5 首期范围</b><p>只做首页、产品介绍、去哪买。不设注册通道，暂不留用户，用 WhatsApp 和 IG 入口过渡。</p></div>
+    <div class="r ok"><b>6 素材</b><p>七类素材品牌方都能提供。</p></div>
+    <div class="r ok"><b>7 宣称</b><p>每个数字标出处和年份。“中国鲜奶销量第一”“优于欧盟标准”都有数据和出处。</p></div>
+    <div class="r ok"><b>8 语言</b><p>新加坡：英文＋简体中文。将来的香港版：英文＋繁体中文。</p></div>
+    <div class="r ok"><b>9 价格</b><p>可以显示建议零售价。</p></div>
+    <div class="r ok"><b>10 主色</b><p>KV 墨绿加金为主，包装鲜草绿点缀。</p></div>
+  </div>
+</section>
+
+<section id="idea">
+  <div class="hd"><b>IDEA</b><h2>创意主线：一滴奶的旅程</h2></div>
+  <p class="lead">已确认按方向一推进。访客往下滑，一滴奶跟着走，每一屏是旅程的一站。<span class="src">顺成确认</span></p>
+  <div class="opts one">
+    <div class="opt rec"><span class="pill">主线 · 已确认</span><h3>一滴奶的旅程</h3><div class="en">A Drop's Journey</div><p>从牧场出发，经过 0.09 秒，进到瓶里，最后落进新加坡人手里的那杯咖啡。“早与晚”“你的那一杯”不再单列为主线，分别作为首页第 07 屏和第 06 屏保留。</p></div>
+  </div>
+  <h3 class="sub">备选主题 <span class="draft">AI 草稿，供比较</span></h3>
+  <p class="lead">三个新主题。可以整体替换主线，也可以只借用其中的手法。<span class="src c">Claude 建议</span></p>
+  <div class="opts">
+    <div class="opt"><span class="pill o">备选 A</span><h3>新鲜的时间</h3><div class="en">The Freshness Clock</div><p>全站用“时间”串起来：从挤奶到上架的每一段都标着用时，0.09 秒是其中最短的一刻。页面边上一条计时条随滚动走动。</p><p class="fit">适合：强调冷鲜和“快”。需要品牌方给各环节的真实用时。</p></div>
+    <div class="opt"><span class="pill o">备选 B</span><h3>鲜奶作画</h3><div class="en">Painted in Milk</div><p>墨绿底是画布，鲜奶是白色颜料。标题像奶液一样流出来成字，奶流在屏幕上画出牧场、瓶身轮廓、咖啡拉花。</p><p class="fit">适合：做出精品感，和金色奖项气质一致。制作成本较高。</p></div>
+    <div class="opt"><span class="pill o">备选 C</span><h3>打开冰箱</h3><div class="en">Open the Fridge</div><p>首页是一扇冰箱门，访客把门拉开，冷气散出，层架上放着两款产品、搭配配方、早晚场景，点哪层进哪页。</p><p class="fit">适合：生活化，贴近新加坡家庭。品牌故事的分量会弱一些。</p></div>
+  </div>
+</section>
+
+<section id="map">
+  <div class="hd"><b>SITEMAP</b><h2>站点地图</h2></div>
+  <p class="lead">沿用已定的“一站双域”架构，这里是新加坡版的前台页面。标“首期”的三项先上线，其余放后续。语言为英文＋简体中文，结构上为将来的香港版（英文＋繁体中文）留好位置。</p>
+  <div class="map"><ul class="tree">
+    <li><span class="root">Home 首页</span><span class="star">首期</span><em>一屏一站的滚动故事，见下一节</em></li>
+    <li><span class="k">Products 产品</span><span class="star">首期</span><em>0.09 Fresh Milk ／ A2 β-Casein Fresh Milk</em></li>
+    <li><span class="k">Why Fresh 新鲜的秘密</span><span class="later">后续</span><em>0.09 秒、冷链、怎么看效期、品质检测</em></li>
+    <li><span class="k">Our Story 品牌故事</span><span class="later">后续</span><em>牧场、工厂、奖项、代言人</em></li>
+    <li><span class="k">Pair It 搭配</span><span class="later">后续</span><em>新加坡本地饮品配方库，可收藏</em></li>
+    <li><span class="k">Where to Buy 去哪买</span><span class="star">首期</span><em>FairPrice、Cold Storage、昇菘等门店</em></li>
+    <li><span class="k">Fresh Club 会员</span><span class="later">后续</span><em>注册、领券、鲜活日记</em></li>
+    <li><span class="k">Scan 扫码落地页</span><span class="later">后续</span><em>不进导航，二维码直达，带门店与活动参数</em></li>
+    <li><span class="k">Campaign 活动页</span><span class="later">后续</span><em>按期上新，如 UGC 挑战、咖啡店联名</em></li>
+    <li><span class="k">FAQ · Contact · Privacy</span><em>常见问题、WhatsApp/IG 联系、PDPA 隐私条款</em></li>
+  </ul></div>
+</section>
+
+<section id="home">
+  <div class="hd"><b>HOME</b><h2>首页逐屏</h2></div>
+  <p class="lead">首页共 9 屏，按已确认的主线“一滴奶的旅程”排：一滴奶从第 01 屏出发，每屏是一站。文案为英文默认，下面用中文说明。</p>
+
+  <details class="scr" open><summary><span class="no">01</span><span class="st"><h3>开场 · Stay Fresh. Stay Joyful.</h3><span>第一眼：品牌、两款瓶、代言人</span></span><span class="chev">›</span></summary>
+  <div class="body">
+    <div class="cell"><h4>要讲</h4><p>这是谁、主张什么。口号直接用 KV 原句。<span class="src">DM 单</span></p></div>
+    <div class="cell"><h4>放什么</h4><ul><li>Freshjoy 悦鲜活 标志、口号</li><li>两款瓶身官方图</li><li>代言人主视觉（可轮换两位）</li></ul></div>
+    <div class="cell fx"><h4>动效</h4><p>进站时一股鲜奶从屏幕顶部倒下，铺满后退成墨绿底，露出瓶身（控制在 1.5 秒内，可跳过）。瓶身周围有 KV 同款金色弧线缓慢流动。</p></div>
+    <div class="cell"><h4>需品牌方提供</h4><ul><li>瓶身透明底高清图</li><li>代言人高清图（授权已确认可用于海外官网）</li></ul></div>
+  </div></details>
+
+  <details class="scr"><summary><span class="no">02</span><span class="st"><h3>0.09 秒</h3><span>核心卖点，用“看得见的时间”来讲</span></span><span class="chev">›</span></summary>
+  <div class="body">
+    <div class="cell"><h4>要讲</h4><p>0.09s flash sterilization to lock in freshness and nutrition。<span class="src">DM 单</span></p></div>
+    <div class="cell"><h4>放什么</h4><p>一个大数字计时器，一句英文解释，一个“了解更多”进 Why Fresh 页。</p></div>
+    <div class="cell fx"><h4>动效</h4><p>滑到这屏时计时器从 0.00 跳到 0.09，停住的一刻金色光环炸开，奶滴“锁”进瓶中。下方动效库有可点的示意。</p></div>
+    <div class="cell"><h4>讨论</h4><p>此前调研显示同行（如伊利秒鲜）也在讲类似工艺，可考虑把重点放在“新鲜看得见”而不只说技术。<span class="src">OpenClaw · 小红书</span></p></div>
+  </div></details>
+
+  <details class="scr"><summary><span class="no">03</span><span class="st"><h3>从牧场出发</h3><span>奶源与品质，回应信任问题</span></span><span class="chev">›</span></summary>
+  <div class="body">
+    <div class="cell"><h4>要讲</h4><p>奶从哪来、标准多高。“优于欧盟标准”有数据和出处，页面上标明出处与年份。<span class="src">同事答复</span></p></div>
+    <div class="cell"><h4>放什么</h4><ul><li>牧场实拍或视频</li><li>2–3 个指标对比（菌落数、体细胞数），带出处</li></ul></div>
+    <div class="cell fx"><h4>动效</h4><p>牧场三层视差：天空、奶牛、草地以不同速度移动。一道奶流沿着山坡往下流，带访客进入下一屏。</p></div>
+    <div class="cell"><h4>需品牌方提供</h4><ul><li>牧场与工厂素材</li><li>欧盟标准对比的数据、出处、年份原文</li></ul></div>
+  </div></details>
+
+  <details class="scr"><summary><span class="no">04</span><span class="st"><h3>两款鲜奶</h3><span>0.09 经典款 · A2 β-酪蛋白</span></span><span class="chev">›</span></summary>
+  <div class="body">
+    <div class="cell"><h4>要讲</h4><p>两款的区别和各自适合谁。规格 950ml。<span class="src">DM 单</span></p></div>
+    <div class="cell"><h4>放什么</h4><p>两瓶并排，点一瓶展开：卖点、营养表、储存温度、建议零售价、进产品详情。</p></div>
+    <div class="cell fx"><h4>动效</h4><p>切换产品时背景跟着变：经典款绿色 0.09 数字放大，A2 款金色曲线划过（呼应包装）。瓶身表面有细小冷凝水珠，强调“冷鲜”。</p></div>
+    <div class="cell"><h4>需品牌方提供</h4><p>营养成分表、两款瓶身官方图（不自己绘制或抠图）。</p></div>
+  </div></details>
+
+  <details class="scr"><summary><span class="no">05</span><span class="st"><h3>奖项</h3><span>延展 KV 中栏的领奖台</span></span><span class="chev">›</span></summary>
+  <div class="body">
+    <div class="cell"><h4>放什么</h4><ul><li>World Dairy Innovation Awards 最佳工艺创新奖</li><li>iSEE 全球食品创新奖 金奖</li><li>ITI 国际美味奖（A2 三星、鲜奶二星）</li><li>Monde Selection 2023 金奖</li><li>中国鲜奶销量第一</li></ul><p style="margin-top:4px"><span class="src">DM 单</span></p></div>
+    <div class="cell fx"><h4>动效</h4><p>领奖台从底部升起，奖章逐个落位并反一道金光。点奖章可看证书原图。</p></div>
+    <div class="cell"><h4>已确认</h4><p>“中国鲜奶销量第一”有数据和出处，奖章下方用小字标出处与年份。需品牌方给出处原文。<span class="src">同事答复</span></p></div>
+  </div></details>
+
+  <details class="scr"><summary><span class="no">06</span><span class="st"><h3>万物皆可悦鲜活</h3><span>咖啡、茶饮、果汁，做成可玩的一屏</span></span><span class="chev">›</span></summary>
+  <div class="body">
+    <div class="cell"><h4>要讲</h4><p>Endless Creative Ways to Enjoy Fresh Milk。KV 底部已写“更多新加坡专属的鲜奶搭配”。<span class="src">DM 单</span></p></div>
+    <div class="cell"><h4>放什么</h4><p>三个杯子：Coffee、Tea、Juice，可加本地化选项（如 Kopi、Teh、Bandung）。每杯连到 Pair It 配方。</p></div>
+    <div class="cell fx"><h4>动效</h4><p>把瓶子拖到杯上（手机上点一下也行），鲜奶倒进去，颜色慢慢变成奶咖或奶茶。下方动效库有示意。</p></div>
+    <div class="cell"><h4>首期</h4><p>首期只做展示和倒奶互动。配方收藏等会员功能上线后再加。</p></div>
+  </div></details>
+
+  <details class="scr"><summary><span class="no">07</span><span class="st"><h3>早一杯，晚一杯</h3><span>Freshjoy for Your Morning and Night</span></span><span class="chev">›</span></summary>
+  <div class="body">
+    <div class="cell"><h4>要讲</h4><p>早饮焕活元气，晚饮舒缓身心。<span class="src">DM 单</span></p></div>
+    <div class="cell"><h4>放什么</h4><p>早餐、睡前两张场景图，各配一句英文。</p></div>
+    <div class="cell fx"><h4>动效</h4><p>一个滑块从早拖到晚，整屏光线从晨光变成台灯暖光，场景图交叉切换。默认按访客本地时间停在早或晚。</p></div>
+    <div class="cell"><h4>需品牌方提供</h4><p>早晚场景图（DM 单里已有两张，需高清原图）。</p></div>
+  </div></details>
+
+  <details class="scr"><summary><span class="no">08</span><span class="st"><h3>全球品牌大使</h3><span>两位代言人</span></span><span class="chev">›</span></summary>
+  <div class="body">
+    <div class="cell"><h4>放什么</h4><p>两位 Freshjoy Global Brand Ambassador 的主视觉与签名。<span class="src">DM 单</span></p></div>
+    <div class="cell fx"><h4>动效</h4><p>签名用金色笔画一笔一笔“写”出来；人物手中瓶身微微反光。</p></div>
+    <div class="cell"><h4>已确认</h4><p>肖像、签名、视频可用于海外官网。授权期限请品牌方补充，方便安排素材更换。<span class="src">同事答复</span></p></div>
+  </div></details>
+
+  <details class="scr"><summary><span class="no">09</span><span class="st"><h3>去哪买 · 关注我们</h3><span>收尾：把人送到门店，引到 WhatsApp 和 IG</span></span><span class="chev">›</span></summary>
+  <div class="body">
+    <div class="cell"><h4>放什么</h4><ul><li>“附近哪里买”按钮（FairPrice、Cold Storage、昇菘）</li><li>建议零售价（金额暂定，后续补充）</li><li>“Follow us” 的 WhatsApp 和 IG 入口，作为首期的过渡</li><li>不放注册入口</li></ul></div>
+    <div class="cell fx"><h4>动效</h4><p>奶白波浪从底部涨上来，旅程里那滴奶落进杯中，溅起皇冠状奶花（沿用手册封面的动效）。</p></div>
+  </div></details>
+</section>
+
+<section id="pages">
+  <div class="hd"><b>PAGES</b><h2>其他页面</h2></div>
+  <p class="lead">每页一句话说明，加一个代表性的动效或互动。首期只上产品和去哪买，其余为后续规划。</p>
+  <div class="pages">
+    <div class="pg"><h3>产品详情<small>Products</small> <span class="src">首期</span></h3><p>卖点、营养表、规格、储存方式、适合人群、建议零售价、去哪买。</p><p class="fx"><b>动效：</b>瓶身可左右滑动转 360°（需品牌方给多角度图或 3D 模型）。</p></div>
+    <div class="pg"><h3>新鲜的秘密<small>Why Fresh</small></h3><p>0.09 秒工艺、冷链全程、效期怎么看、品质检测与进口合规。此前调研显示新加坡消费者会关注奶制品安全，这页可以客观回应。<span class="src">Grokbot · 港新本地</span></p><p class="fx"><b>动效：</b>温度计从牧场到货架一路保持低温的时间线。</p></div>
+    <div class="pg"><h3>品牌故事<small>Our Story</small></h3><p>君乐宝与悦鲜活、牧场、工厂、奖项、代言人。</p><p class="fx"><b>动效：</b>横向滑动的时间轴，每个节点是一滴奶。</p></div>
+    <div class="pg"><h3>搭配<small>Pair It</small> <span class="src c">后续</span></h3><p>本地饮品配方库：咖啡、茶、果汁、早餐、甜品。可收藏，定期上新。此前调研显示咖啡场景是口碑最强的点。<span class="src">OpenClaw · 小红书</span></p><p class="fx"><b>互动：</b>首页那一屏的完整版，选饮品看倒奶效果。</p></div>
+    <div class="pg"><h3>去哪买<small>Where to Buy</small> <span class="src">首期</span></h3><p>按区域列门店，标注哪些店有 A2 款。此前看到部分门店 950ml 售罄，可考虑加“到店前确认”提示。<span class="src">Grokbot · 港新本地</span></p><p class="fx"><b>动效：</b>地图上门店点像奶滴一样落下。</p></div>
+    <div class="pg"><h3>会员<small>Fresh Club</small> <span class="src c">后续</span></h3><p>注册领券、鲜活日记（记录喝奶、获得营养小结）、生日券、活动报名。与落地方案第 07 章的讨论稿一致。<span class="src c">项目已有结论</span></p><p class="fx"><b>动效：</b>每记录一天，杯子里的奶多一层，喝满一周有奖励。</p></div>
+    <div class="pg"><h3>扫码落地页<small>Scan</small> <span class="src c">后续</span></h3><p>门店、瓶身、活动二维码直达。3 题小问卷（为什么买、在哪买、怎么喝），生成一张可分享的“我的 Freshjoy 时刻”卡片，再引导注册领券。</p><p class="fx"><b>动效：</b>每答一题，屏幕底部的奶位涨一格。</p></div>
+    <div class="pg"><h3>常见问题 · 联系 · 隐私<small>FAQ</small></h3><p>开封后能放几天、乳糖、价格、门店；WhatsApp、IG；PDPA 隐私条款与 Cookie 提示。</p></div>
+  </div>
+</section>
+
+<section id="keep">
+  <div class="hd"><b>RETENTION</b><h2>留存路径（后续阶段）</h2></div>
+  <p class="lead">首期不设注册通道、暂不留用户，这条路径留到后续阶段。首期用 WhatsApp 和 IG 入口过渡：页脚和首页收尾各放一处，导航栏右侧放一个小图标。礼品方向沿用之前的讨论：偏体验和实体门店引流，不只是换产品。<span class="src c">项目已有结论</span></p>
+  <div class="loop">
+    <div class="step"><h4>看见</h4><p>社媒内容、门店和瓶身二维码</p></div>
+    <div class="step"><h4>进站</h4><p>扫码落地页，自动记下来自哪家门店、哪个活动</p></div>
+    <div class="step"><h4>玩一下</h4><p>小问卷、搭配实验室、0.09 小互动</p></div>
+    <div class="step"><h4>留下</h4><p>注册领券、关注 WhatsApp</p></div>
+    <div class="step"><h4>回来</h4><p>鲜活日记、新配方、新活动</p></div>
+    <div class="step"><h4>到店</h4><p>出示券码核销，数据回到后台</p></div>
+  </div>
+</section>
+
+<section id="motion">
+  <div class="hd"><b>MOTION</b><h2>动效库</h2></div>
+  <p class="lead">四个可以点的示意，只表达方向，不是成品。所有动效都用乳品元素：奶滴、奶流、奶白波浪、冷凝水珠、金色弧线。</p>
+  <div class="lab">
+    <div class="demo"><div class="stage ctr" id="ctr"><span class="ring"></span><span class="num gold"><span id="ctrN">0.00</span><small>s</small></span><span class="ln">FLASH STERILIZATION</span></div>
+      <div class="cap"><h3>0.09 计时闪光</h3><p>滑到时自动计时，停在 0.09，金色光环炸开。</p><p class="use">用于：首页第 02 屏</p><p style="margin-top:6px"><button class="btn" id="ctrB" type="button">再看一次</button></p></div></div>
+
+    <div class="demo"><div class="stage" id="cupS"><div class="cupTabs"><button type="button" class="on" data-c="kopi">Kopi</button><button type="button" data-c="teh">Teh</button><button type="button" data-c="juice">Juice</button></div><span class="stream"></span><div class="cup"><span class="tea" id="tea"></span><span class="milk"></span></div></div>
+      <div class="cap"><h3>倒奶入杯</h3><p>选一杯，鲜奶倒进去，颜色慢慢融合。</p><p class="use">用于：首页第 06 屏、Pair It</p><p style="margin-top:6px"><button class="btn" id="cupB" type="button">倒一杯</button></p></div></div>
+
+    <div class="demo"><div class="stage dn" id="dn"><span class="sun" id="sun"></span><span class="txt" id="dnT">Morning · 焕活元气</span><input type="range" id="dnR" min="0" max="100" value="20" aria-label="从早到晚"></div>
+      <div class="cap"><h3>早晚光线</h3><p>拖动滑块，整屏从晨光变成台灯光。</p><p class="use">用于：首页第 07 屏、全站氛围</p></div></div>
+
+    <div class="demo"><div class="stage rip" id="rip"><span class="hint">点一下屏幕</span><svg class="wave" viewBox="0 0 460 46" preserveAspectRatio="none" aria-hidden="true"><path class="b" d="M0 20 Q 40 6 80 20 T 160 20 T 240 20 T 320 20 T 400 20 T 480 20 V46 H0Z"/><path class="a" d="M0 26 Q 40 14 80 26 T 160 26 T 240 26 T 320 26 T 400 26 T 480 26 V46 H0Z"/></svg></div>
+      <div class="cap"><h3>奶滴涟漪 · 奶白波浪</h3><p>手指点哪里，就有一滴奶落下、泛起涟漪；板块之间用流动的奶白波浪分隔。</p><p class="use">用于：全站触摸反馈、分隔</p></div></div>
+  </div>
+
+  <ul class="fxl">
+    <li><b>倒奶开场：</b>进站一股奶铺满屏幕再退开</li>
+    <li><b>奶滴皇冠溅：</b>沿用手册封面，用在收尾和成功提示</li>
+    <li><b>牧场视差：</b>天空、奶牛、草地分层移动</li>
+    <li><b>冷凝水珠：</b>瓶身表面细小水珠，强调冷鲜</li>
+    <li><b>金色弧线：</b>KV 右侧同款弧线，围绕瓶身流动</li>
+    <li><b>签名描金：</b>代言人签名一笔一笔写出</li>
+    <li><b>奶位进度条：</b>问卷、日记的进度用杯中奶位表示</li>
+    <li><b>奶牛纹遮罩：</b>包装图形，可做图片切换的过渡</li>
+  </ul>
+  <div class="rule"><b>落地约束：</b>手机 4G 首屏 3 秒内打开；在微信、IG、WhatsApp 内置浏览器里都要流畅；手机上用轻量动画（CSS、Lottie），3D 和视频只在电脑端或点开后加载；系统设置“减少动态效果”时自动关闭。<span class="src c">与独立站需求文档一致</span></div>
+</section>
+
+<section id="look">
+  <div class="hd"><b>LOOK</b><h2>视觉延展</h2></div>
+  <p class="lead">主色取自海外 KV（按 DM 单估色，非官方色值）。包装上的鲜草绿只用在 0.09 数字和产品相关处。</p>
+  <div class="sw">
+    <div style="background:#0A332D;color:#F7F3E8">墨绿 · 底色<span>#0A332D</span></div>
+    <div style="background:#13604F;color:#F7F3E8">孔雀绿 · 光区<span>#13604F</span></div>
+    <div style="background:linear-gradient(135deg,#F4DFA0,#D8B46A 55%,#B98E3E);color:#0A332D">金 · 标题与线<span>#D8B46A</span></div>
+    <div style="background:#F7F3E8;color:#0A332D">奶白 · 奶流与卡片<span>#F7F3E8</span></div>
+    <div style="background:#3FAE2A;color:#0A332D">鲜草绿 · 点缀<span>#3FAE2A</span></div>
+  </div>
+  <div class="rule"><b>图像规则：</b>瓶身只用官方产品图，不自己绘制或抠图；人物只用授权图；奶的质感（奶流、奶花、水珠）可以用动效或 3D 渲染来做。标题英文用圆润粗体，接近 KV 的 Freshjoy 字形。</div>
+</section>
+
+<section id="ask">
+  <div class="hd"><b>PENDING</b><h2>暂定事项，后续补充</h2></div>
+  <p class="lead">这几项先不阻塞推进，页面上相应位置留空或用占位，拿到后再填。</p>
+  <div class="res">
+    <div class="r wait"><b>商标检索结果</b><p>IPOS 检索由谁做、什么时候有结果。站名和域名随之确定。</p></div>
+    <div class="r wait"><b>两项宣称的出处原文</b><p>“中国鲜奶销量第一”“优于欧盟标准”的数据来源、机构、年份。</p></div>
+    <div class="r wait"><b>建议零售价</b><p>两款产品各自的金额。</p></div>
+    <div class="r wait"><b>代言人授权期限</b><p>到期日，以及到期后首页怎么换。</p></div>
+    <div class="r wait"><b>WhatsApp 和 IG 账号</b><p>新加坡用的账号链接，放进过渡入口。</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="w">
+  <p>本页由 AI 智能体整理，无人工干预，是供市场部和技术团队讨论细化的框架，不是成品网站。所有英文文案与口号以外的表述均为草稿。</p>
+  <p>来源标注：<span class="src">DM 单</span> 海外 KV 物料；<span class="src">OpenClaw · 小红书</span>、<span class="src">Grokbot · 港新本地</span> 为此前调研；<span class="src c">项目已有结论</span> 来自港新手册、落地方案和独立站需求文档；<span class="src c">Claude 建议</span> 为本次梳理的创意建议；<span class="src">同事答复</span>、<span class="src">顺成确认</span> 为 2026-12-01 收到的确认。</p>
+</div></footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // nav highlight
+  var links=[].slice.call(document.querySelectorAll('.bar a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){var y=window.scrollY+90,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // 0.09 counter
+  var ctr=document.getElementById('ctr'),n=document.getElementById('ctrN');
+  function run(){ if(reduce){n.textContent='0.09';return}
+    ctr.classList.remove('flash');var t0=null,dur=900;
+    function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur);n.textContent=(0.09*(1-Math.pow(1-p,3))).toFixed(2);
+      if(p<1)requestAnimationFrame(f);else{void ctr.offsetWidth;ctr.classList.add('flash')}}
+    requestAnimationFrame(f)}
+  document.getElementById('ctrB').addEventListener('click',run);
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){run();io.disconnect()}},{threshold:.6});io.observe(ctr)}else run();
+
+  // pour
+  var cupS=document.getElementById('cupS'),tea=document.getElementById('tea');
+  var cols={kopi:['#6B3F1F','#4A2A12'],teh:['#B5651D','#8A4A12'],juice:['#F2A33A','#E07B1F']};
+  var cur='kopi';
+  function setDrink(c){cur=c;cupS.classList.remove('pour');tea.style.background='linear-gradient('+cols[c][0]+','+cols[c][1]+')'}
+  [].forEach.call(cupS.querySelectorAll('.cupTabs button'),function(b){b.addEventListener('click',function(){[].forEach.call(cupS.querySelectorAll('.cupTabs button'),function(x){x.classList.toggle('on',x===b)});setDrink(b.dataset.c)})});
+  document.getElementById('cupB').addEventListener('click',function(){setDrink(cur);void cupS.offsetWidth;cupS.classList.add('pour');
+    var mix={kopi:['#C89A6A','#A9774A'],teh:['#D9A06A','#C07F45'],juice:['#F7C98A','#F0AE62']}[cur];
+    setTimeout(function(){tea.style.background='linear-gradient('+mix[0]+','+mix[1]+')'},400)});
+
+  // day/night
+  var dn=document.getElementById('dn'),sun=document.getElementById('sun'),dnT=document.getElementById('dnT'),r=document.getElementById('dnR');
+  function mixc(a,b,p){var x=[0,2,4].map(function(i){return Math.round(parseInt(a.substr(i+1,2),16)*(1-p)+parseInt(b.substr(i+1,2),16)*p)});return 'rgb('+x.join(',')+')'}
+  function dnSet(){var p=r.value/100;
+    dn.style.background='radial-gradient(90% 90% at 50% 30%,'+mixc('#FFF4D6','#1C5A4C',p)+','+mixc('#F2DDAE','#082A25',p)+')';
+    sun.style.top=(18+p*40)+'px';sun.style.background=p<.5?'#FFFFFF':'#F4DFA0';sun.style.boxShadow='0 0 '+(30+p*30)+'px '+(p<.5?'#FFF6DA':'#D8B46A');
+    dnT.textContent=p<.5?'Morning · 焕活元气':'Night · 舒缓身心';dnT.style.color=p<.5?'#0A332D':'#F4DFA0'}
+  r.addEventListener('input',dnSet);
+  var h=new Date().getHours();r.value=(h>=18||h<5)?80:20;dnSet();
+
+  // ripple
+  var rip=document.getElementById('rip');
+  rip.addEventListener('click',function(e){var b=rip.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+    var d=document.createElement('span');d.className='d';d.style.left=x+'px';d.style.top=y+'px';rip.appendChild(d);
+    setTimeout(function(){d.remove();var c=document.createElement('span');c.className='r';c.style.left=x+'px';c.style.top=y+'px';rip.appendChild(c);setTimeout(function(){c.remove()},1200)},reduce?0:340)});
+
+})();
+</script>
+</body></html>
